@@ -1,0 +1,11 @@
+# Rendered by templatefile(): ${app_name} and ${app_port} come from Terraform.
+server {
+    listen 80;
+    server_name _;
+
+    location / {
+        proxy_pass http://${app_name}:${app_port};
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}

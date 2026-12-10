@@ -1,0 +1,10 @@
+# Terraform — NEVER commit state or real values
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform.tfvars.example
+crash.log
+tfplan
+*.tfplan
+# keep the lock file: .terraform.lock.hcl is NOT ignored

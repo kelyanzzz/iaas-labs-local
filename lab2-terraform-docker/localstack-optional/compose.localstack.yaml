@@ -1,0 +1,10 @@
+# OPTIONAL — only if validated by the teacher. Needs a LocalStack account + auth token (free plan).
+# export LOCALSTACK_AUTH_TOKEN=...   (never commit it)
+# Alternative without token: pin an older community image you pulled before (e.g. localstack/localstack:4.12).
+services:
+  localstack:
+    image: localstack/localstack:${LOCALSTACK_TAG:-latest}
+    ports: ["127.0.0.1:4566:4566"]
+    environment:
+      - SERVICES=s3
+      - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN:-}
